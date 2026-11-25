@@ -10,3 +10,10 @@ __pycache__/
 input.txt
 env/
 venv/
+target/
+vendor/
+.cuda/
+.cuda_installer/
+.cargo/
+out-ev/
+data/

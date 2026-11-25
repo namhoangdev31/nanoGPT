@@ -1,0 +1,40 @@
+name: nanox-ev
+
+services:
+  ev-harvester:
+    build:
+      context: .
+      dockerfile: Dockerfile.ev
+    image: nanox-ev:latest
+    container_name: ev-harvester
+    user: "1000:1000"
+    restart: unless-stopped
+    working_dir: /app
+    command: [ "/app/target/release/harvest", "--continuous", "--interval-secs", "45" ]
+    volumes:
+      - ./target/release/harvest:/app/target/release/harvest:ro
+      - ./data:/app/data
+
+  ev-trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.ev
+    image: nanox-ev:latest
+    container_name: ev-trainer
+    user: "1000:1000"
+    restart: unless-stopped
+    working_dir: /app
+    command: [ "/app/target/release/train", "--continuous", "--adapter", "auto", "--optimizer", "adamw", "--lr", "2e-4", "--ctx-len", "512", "--batch-size", "1", "--save-interval", "50" ]
+    depends_on:
+      - ev-harvester
+    volumes:
+      - ./target/release/train:/app/target/release/train:ro
+      - ./data:/app/data
+      - ./out-ev:/app/out-ev
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
