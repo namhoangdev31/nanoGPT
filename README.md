@@ -1,12 +1,12 @@
 
-# nanoGPT
+# nanoX
 
-![nanoGPT](assets/nanogpt.jpg)
+![nanoX](assets/nanox.jpg)
 
 
 ---
 
-**Update Nov 2025** nanoGPT has a new and improved cousin called [nanochat](https://github.com/karpathy/nanochat). It is very likely you meant to use/find nanochat instead. nanoGPT (this repo) is now very old and deprecated but I will leave it up for posterity.
+**Update Nov 2025** nanoX has a new and improved cousin called [nanochat](https://github.com/karpathy/nanochat). It is very likely you meant to use/find nanochat instead. nanoX (this repo) is now very old and deprecated but I will leave it up for posterity.
 
 ---
 
@@ -15,6 +15,16 @@ The simplest, fastest repository for training/finetuning medium-sized GPTs. It i
 ![repro124m](assets/gpt2_124M_loss.png)
 
 Because the code is so simple, it is very easy to hack to your needs, train new models from scratch, or finetune pretrained checkpoints (e.g. biggest one currently available as a starting point would be the GPT-2 1.3B model from OpenAI).
+
+## financial & quant market module (Crypto, Stocks, Futures)
+
+nanoX includes a specialized quantitative intelligence module for financial markets:
+- **Data Collection:** Crypto Spot & Perpetual Futures (Binance API: OHLCV, Funding Rates, Open Interest), US Stocks, VN Stocks (`HPG.VN`, `VCB.VN`), Commodities/Futures (`GC=F`, `CL=F`).
+- **Indicator Engine:** Built-in RSI, MACD, Bollinger Bands, ATR, Stochastic, Volume Ratio, and Multi-factor Market Regime scoring.
+- **CLI Terminal:** Run `python analyze.py --symbol BTCUSDT --market crypto --futures` or `python analyze.py --symbol NVDA --market stock`.
+- **Training Pipeline:** Run `python data/market/prepare.py` followed by `python train.py config/train_market_futures.py`.
+
+See [MARKET_README.md](MARKET_README.md) for the complete guide.
 
 ## install
 
@@ -225,10 +235,10 @@ Note that by default this repo uses PyTorch 2.0 (i.e. `torch.compile`). This is 
 
 For some context on this repository, GPT, and language modeling it might be helpful to watch my [Zero To Hero series](https://karpathy.ai/zero-to-hero.html). Specifically, the [GPT video](https://www.youtube.com/watch?v=kCc8FmEb1nY) is popular if you have some prior language modeling context.
 
-For more questions/discussions feel free to stop by **#nanoGPT** on Discord:
+For more questions/discussions feel free to stop by **#nanoX** on Discord:
 
 [![](https://dcbadge.vercel.app/api/server/3zy8kqD9Cp?compact=true&style=flat)](https://discord.gg/3zy8kqD9Cp)
 
 ## acknowledgements
 
-All nanoGPT experiments are powered by GPUs on [Lambda labs](https://lambdalabs.com), my favorite Cloud GPU provider. Thank you Lambda labs for sponsoring nanoGPT!
+All nanoX experiments are powered by GPUs on [Lambda labs](https://lambdalabs.com), my favorite Cloud GPU provider. Thank you Lambda labs for sponsoring nanoX!
