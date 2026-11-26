@@ -46,24 +46,41 @@ fn main() -> Result<()> {
     println!("  Thiết bị: {:?}", device);
     println!("=================================================================\n");
 
-    let config = load_config(std::path::Path::new(DEFAULT_CONFIG_PATH))?;
-    println!(
-        "[*] Kích thước Model E.V.: {} lớp, {} heads, {} hidden (Gemma-3-1B)",
-        config.num_hidden_layers, config.num_attention_heads, config.hidden_size
-    );
-
     let weights_path = if args.weights.exists() {
         args.weights.clone()
     } else {
         PathBuf::from(DEFAULT_PRETRAINED_PATH)
     };
 
+    let candidate_cfg = weights_path
+        .parent()
+        .unwrap_or(std::path::Path::new(""))
+        .join("config.json");
+    let config_path = if candidate_cfg.exists() {
+        candidate_cfg
+    } else {
+        PathBuf::from(DEFAULT_CONFIG_PATH)
+    };
+    let config = load_config(&config_path)?;
+    println!(
+        "[*] Kích thước Model E.V.: {} lớp, {} heads, {} hidden (Gemma-3-1B)",
+        config.num_hidden_layers, config.num_attention_heads, config.hidden_size
+    );
+
     println!("[*] Nạp trọng số từ: {:?}", weights_path);
     let vb =
         unsafe { VarBuilder::from_mmaped_safetensors(&[&weights_path], DType::BF16, &device)? };
     let mut model = EVTransformer::new(vb, &config)?;
 
-    let tokenizer = EVTokenizer::new()?;
+    let candidate_tok = weights_path
+        .parent()
+        .unwrap_or(std::path::Path::new(""))
+        .join("tokenizer.json");
+    let tokenizer = if candidate_tok.exists() {
+        EVTokenizer::from_file(&candidate_tok)?
+    } else {
+        EVTokenizer::new()?
+    };
     let prompt = "fn quick_sort(arr: &mut [i32]) {";
     let input_tokens = tokenizer.encode(prompt);
 
